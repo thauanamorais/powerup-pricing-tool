@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PowerUp Pricing Tool</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#E06360;
+  --secondary:#30347E;
+  --accent:#F2CE75;
+  --bg:#F4F5F8;
+  --white:#fff;
+  --text:#2C2C2C;
+  --light:#666;
+  --border:#DDE1EA;
+  --radius:10px;
+  --shadow:0 2px 12px rgba(48,52,126,.10);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex;flex-direction:column;}
+
+/* HEADER */
+#app-header{background:var(--secondary);padding:11px 24px;display:flex;align-items:center;justify-content:space-between;box-shadow:0 2px 8px rgba(0,0,0,.2);position:sticky;top:0;z-index:100;flex-wrap:wrap;gap:8px;}
+.header-logos{display:flex;align-items:center;gap:16px;}
+.header-logos img{height:42px;object-fit:contain;}
+.header-logos .divider{width:1px;height:38px;background:rgba(255,255,255,.3);}
+.header-title h1{color:#fff;font-size:1.15rem;font-weight:700;line-height:1.2;}
+.header-title p{color:rgba(255,255,255,.65);font-size:.72rem;margin-top:2px;}
+
+/* MAIN */
+#main{flex:1;padding:32px 24px;max-width:820px;width:100%;margin:0 auto;}
+
+/* WELCOME */
+.welcome-card{background:linear-gradient(135deg,var(--secondary) 0%,#1e2160 100%);border-radius:14px;padding:32px 36px;margin-bottom:28px;color:#fff;}
+.welcome-card h2{font-size:1.6rem;font-weight:700;margin-bottom:10px;}
+.welcome-card p{color:rgba(255,255,255,.8);font-size:.92rem;line-height:1.7;margin-bottom:22px;}
+.step-pills{display:flex;gap:10px;flex-wrap:wrap;}
+.step-pill{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:7px 16px;font-size:.8rem;font-weight:600;color:#fff;display:flex;align-items:center;gap:7px;}
+.step-pill-num{background:var(--accent);color:var(--secondary);border-radius:50%;width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;}
+
+/* STEP HEADING */
+.step-heading{display:flex;align-items:center;gap:12px;margin-bottom:18px;margin-top:32px;}
+.step-heading:first-of-type{margin-top:0;}
+.step-num-badge{background:var(--secondary);color:#fff;border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center;font-size:.85rem;font-weight:700;flex-shrink:0;}
+.step-heading h2{font-size:1.2rem;font-weight:700;color:var(--secondary);}
+.step-heading p{font-size:.82rem;color:var(--light);margin-top:2px;}
+
+/* CARDS */
+.card{background:var(--white);border-radius:var(--radius);padding:22px;margin-bottom:16px;box-shadow:var(--shadow);border:1px solid var(--border);}
+.card h3{font-size:.93rem;font-weight:700;color:var(--secondary);margin-bottom:14px;padding-bottom:9px;border-bottom:2px solid var(--accent);}
+
+.card-note{background:#fffbf0;border:1px solid var(--accent);border-radius:8px;padding:12px 16px;margin-bottom:16px;font-size:.82rem;color:#7a5c00;line-height:1.65;}
+.card-breakdown{border:2px solid var(--secondary);border-radius:10px;overflow:hidden;margin-bottom:16px;}
+.card-breakdown-title{background:var(--secondary);color:#fff;padding:10px 16px;font-size:.82rem;font-weight:700;}
+.breakdown-row{display:flex;justify-content:space-between;padding:8px 16px;border-bottom:1px solid var(--border);font-size:.83rem;}
+.breakdown-row:last-child{border-bottom:none;}
+.breakdown-row.total-row{background:#f7f8ff;font-weight:700;color:var(--secondary);}
+.breakdown-row.subtotal-row{background:#f0f1f8;font-size:.8rem;color:var(--light);}
+.breakdown-row.hr{border-bottom:2px solid var(--secondary);margin:0;}
+.breakdown-deduct{color:var(--primary);}
+
+.card-fee{border:2px solid var(--accent);border-radius:10px;overflow:hidden;margin-bottom:16px;}
+.card-fee-title{background:var(--accent);color:var(--secondary);padding:10px 16px;font-size:.82rem;font-weight:700;}
+.fee-row{display:flex;justify-content:space-between;padding:8px 16px;border-bottom:1px solid #f0e8c0;font-size:.83rem;}
+.fee-row:last-child{border-bottom:none;}
+.fee-row.fee-total{background:#fffbf0;font-weight:700;color:var(--secondary);font-size:.95rem;}
+
+/* RESULT CARDS */
+.result-card{border-radius:12px;padding:22px 26px;margin-bottom:16px;display:flex;align-items:center;gap:20px;}
+.result-card-navy{background:linear-gradient(135deg,#3a3f8a 0%,var(--secondary) 100%);}
+.result-card-green{background:linear-gradient(135deg,#2e7d52 0%,#1b5e3e 100%);}
+.result-num{font-size:2.6rem;font-weight:700;color:#fff;line-height:1;flex-shrink:0;}
+.result-text{}
+.result-label{font-size:.88rem;color:rgba(255,255,255,.8);margin-bottom:4px;}
+.result-formula{font-size:.75rem;color:rgba(255,255,255,.55);font-style:italic;}
+
+/* SUMMARY */
+.summary-card{background:linear-gradient(135deg,#1e2160 0%,var(--secondary) 100%);border-radius:14px;padding:28px 30px;margin-bottom:16px;}
+.summary-card h2{color:#fff;font-size:1.15rem;font-weight:700;margin-bottom:18px;}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:22px;}
+.kpi-chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:10px;padding:14px 16px;text-align:center;}
+.kpi-chip-val{font-size:1.5rem;font-weight:700;color:#fff;line-height:1.1;}
+.kpi-chip-label{font-size:.72rem;color:rgba(255,255,255,.65);margin-top:4px;}
+.summary-pre{background:rgba(0,0,0,.3);border-radius:8px;padding:18px;font-family:'Courier New',monospace;font-size:.78rem;color:#e0e8ff;line-height:1.7;white-space:pre;overflow-x:auto;margin-bottom:18px;}
+.summary-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:7px;border:none;cursor:pointer;font-size:.85rem;font-weight:600;transition:all .2s;font-family:'Inter',sans-serif;}
+.btn-accent{background:var(--accent);color:var(--secondary);}
+.btn-accent:hover{background:#dbb960;}
+.btn-ghost{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3);}
+.btn-ghost:hover{background:rgba(255,255,255,.25);}
+.btn-danger{background:rgba(255,255,255,.08);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.2);}
+.btn-danger:hover{background:rgba(255,80,80,.2);color:#fff;}
+
+/* TOAST */
+#toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(20px);background:#2E7D32;color:#fff;padding:10px 22px;border-radius:8px;font-size:.84rem;font-weight:600;opacity:0;transition:opacity .3s,transform .3s;pointer-events:none;z-index:999;}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+/* FORMS */
+.field-group{margin-bottom:16px;}
+.field-group:last-child{margin-bottom:0;}
+label{display:block;font-size:.8rem;font-weight:600;color:var(--text);margin-bottom:5px;}
+.field-hint{font-size:.76rem;color:var(--light);margin-top:4px;font-style:italic;line-height:1.5;}
+input[type=text],input[type=number]{padding:9px 12px;border:1.5px solid var(--border);border-radius:6px;font-family:'Inter',sans-serif;font-size:.85rem;color:var(--text);background:#fff;transition:border .2s;}
+input[type=text]{width:100%;}
+input[type=number]{width:100%;}
+input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(224,99,96,.12);}
+
+/* SLIDER */
+.slider-row{display:flex;align-items:center;gap:14px;margin-bottom:8px;}
+.slider-row input[type=range]{flex:1;accent-color:var(--primary);}
+.slider-val{min-width:56px;text-align:right;font-weight:700;color:var(--secondary);font-size:.9rem;}
+.formula-preview{font-size:.82rem;color:var(--light);font-style:italic;margin-top:6px;}
+
+/* INLINE INPUT WITH UNIT */
+.inline-input-row{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.inline-input-row label{margin-bottom:0;min-width:0;flex:1;}
+.inline-input-row .unit-label{color:var(--light);font-size:.8rem;white-space:nowrap;}
+.inline-input-row input[type=number]{width:80px;text-align:right;flex-shrink:0;}
+.emoji-label{font-size:.88rem;}
+
+/* PREFIX INPUT */
+.prefix-input{display:flex;border:1.5px solid var(--border);border-radius:6px;overflow:hidden;transition:border .2s;}
+.prefix-input:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px rgba(224,99,96,.12);}
+.prefix-input .prefix{background:#f0f1f8;color:var(--secondary);padding:9px 12px;font-weight:700;font-size:.9rem;border-right:1.5px solid var(--border);}
+.prefix-input input{border:none;padding:9px 12px;font-family:'Inter',sans-serif;font-size:.85rem;color:var(--text);background:#fff;width:100%;}
+.prefix-input input:focus{outline:none;box-shadow:none;}
+
+/* FOOTER */
+footer{text-align:center;padding:22px;color:var(--light);font-size:.75rem;border-top:1px solid var(--border);margin-top:8px;}
+footer strong{color:var(--secondary);}
+
+/* RESPONSIVE */
+@media(max-width:600px){
+  #main{padding:20px 14px;}
+  .welcome-card{padding:22px 20px;}
+  .result-num{font-size:2rem;}
+  .result-card{flex-direction:column;gap:10px;}
+  .cost-item-row{grid-template-columns:1fr 120px;}
+  .be-result-strip{flex-direction:column;gap:8px;}
+}
+
+/* ── MODE TOGGLE ── */
+.mode-toggle{display:flex;gap:0;margin-bottom:28px;border-radius:10px;overflow:hidden;border:2px solid var(--secondary);box-shadow:var(--shadow);}
+.mode-btn{flex:1;padding:14px 16px;background:#fff;color:var(--secondary);border:none;cursor:pointer;font-family:'Inter',sans-serif;font-size:.86rem;font-weight:600;transition:all .2s;display:flex;align-items:center;justify-content:center;gap:8px;line-height:1.3;}
+.mode-btn:first-child{border-right:2px solid var(--secondary);}
+.mode-btn.active{background:var(--secondary);color:#fff;}
+.mode-btn:hover:not(.active){background:#eef0fb;}
+.mode-pill{font-size:.68rem;background:var(--accent);color:var(--secondary);border-radius:10px;padding:2px 7px;font-weight:700;flex-shrink:0;}
+.mode-btn.active .mode-pill{background:rgba(255,255,255,.25);color:#fff;}
+
+/* ── BREAK-EVEN FORMULA BOX ── */
+.be-formula-box{background:linear-gradient(135deg,#1e2160 0%,var(--secondary) 100%);border-radius:12px;padding:22px 26px;margin-bottom:16px;color:#fff;}
+.be-formula-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.55);margin-bottom:10px;}
+.be-formula-eq{font-size:.95rem;font-weight:600;color:rgba(255,255,255,.9);line-height:2.1;font-family:'Courier New',monospace;word-break:break-word;}
+.be-formula-eq .hl{color:var(--accent);font-weight:700;}
+.be-formula-eq .res{font-size:1.4rem;color:var(--accent);font-weight:800;}
+.be-result-strip{border-radius:12px;padding:20px 24px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.be-result-strip.green{background:linear-gradient(135deg,#1b5e3e 0%,#2e7d52 100%);}
+.be-result-strip.gold{background:linear-gradient(135deg,#7a5c00 0%,#a07b00 100%);}
+.be-result-strip.navy{background:linear-gradient(135deg,#1e2160 0%,var(--secondary) 100%);}
+.be-price-val{font-size:2.5rem;font-weight:800;color:#fff;line-height:1;}
+.be-price-label{font-size:.88rem;color:rgba(255,255,255,.8);margin-bottom:3px;font-weight:600;}
+.be-price-sub{font-size:.74rem;color:rgba(255,255,255,.5);font-style:italic;}
+
+/* ── COST INPUTS ── */
+.cost-item-row{display:grid;grid-template-columns:1fr 150px;gap:10px;align-items:center;margin-bottom:9px;}
+.cost-item-row label{margin-bottom:0;font-size:.82rem;color:var(--text);}
+.cost-item-row input{text-align:right;}
+.cost-total-bar{background:#eef0fb;border-radius:8px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-weight:700;color:var(--secondary);font-size:.9rem;border:1.5px solid var(--secondary);}
+
+/* ── PRICE TIERS ── */
+.price-tiers{display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.price-tier{border-radius:10px;overflow:hidden;border:1.5px solid var(--border);}
+.price-tier-hdr{padding:10px 16px;font-size:.8rem;font-weight:700;display:flex;justify-content:space-between;align-items:center;}
+.price-tier-hdr.t-base{background:#EEF0F9;color:var(--secondary);}
+.price-tier-hdr.t-profit{background:#E8F5E9;color:#1B5E20;}
+.price-tier-hdr.t-final{background:var(--secondary);color:#fff;font-size:.85rem;}
+.price-tier-body{padding:10px 16px;font-size:.82rem;}
+.tier-row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--border);}
+.tier-row:last-child{border-bottom:none;font-weight:700;}
+.tier-row.positive{color:#2E7D32;}
+.tier-row.warn{color:#E06360;}
+
+/* ── SENSITIVITY TABLE ── */
+.sensitivity-tbl{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px;overflow-x:auto;}
+.sensitivity-tbl th{background:var(--secondary);color:#fff;padding:7px 10px;text-align:center;font-size:.75rem;}
+.sensitivity-tbl th:first-child{text-align:left;}
+.sensitivity-tbl td{padding:6px 10px;border:1px solid var(--border);text-align:center;}
+.sensitivity-tbl td:first-child{text-align:left;font-weight:600;background:#f7f8ff;white-space:nowrap;}
+.sensitivity-tbl tr:nth-child(even) td{background:#f8f9ff;}
+.sensitivity-tbl .be-row td{background:#FFF8E1;font-weight:700;color:#7a5c00;}
+.sensitivity-tbl .profit-row td{background:#E8F5E9;color:#2E7D32;font-weight:600;}
+</style>
+</head>
+<body>
+
+<header id="app-header">
+  <div class="header-logos">
+    <img src="data:image/jpeg;base64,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" alt="YWCA Halifax">
+    <div class="divider"></div>
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAZ4AAACsCAYAAABLucodAAAAAXNSR0IArs4c6QAAAARzQklUCAgICHwIZIgAAAAEZ0FNQQAAsY8L/GEFAAAACXBIWXMAAA7EAAAOxAGVKw4bAAAEomlUWHRYTUw6Y29tLmFkb2JlLnhtcAAAAAAAPD94cGFja2V0IGJlZ2luPSfvu78nIGlkPSdXNU0wTXBDZWhpSHpyZVN6TlRjemtjOWQnPz4KPHg6eG1wbWV0YSB4bWxuczp4PSdhZG9iZTpuczptZXRhLyc+CjxyZGY6UkRGIHhtbG5zOnJkZj0naHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyc+CgogPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9JycKICB4bWxuczpBdHRyaWI9J2h0dHA6Ly9ucy5hdHRyaWJ1dGlvbi5jb20vYWRzLzEuMC8nPgogIDxBdHRyaWI6QWRzPgogICA8cmRmOlNlcT4KICAgIDxyZGY6bGkgcmRmOnBhcnNlVHlwZT0nUmVzb3VyY2UnPgogICAgIDxBdHRyaWI6Q3JlYXRlZD4yMDIzLTA0LTIwPC9BdHRyaWI6Q3JlYXRlZD4KICAgICA8QXR0cmliOkV4dElkPmY2MGE1YmU4LTNhOWYtNDk5MC1iMmFmLThhYzZjZTk3NTdhZDwvQXR0cmliOkV4dElkPgogICAgIDxBdHRyaWI6RmJJZD41MjUyNjU5MTQxNzk1ODA8L0F0dHJpYjpGYklkPgogICAgIDxBdHRyaWI6VG91Y2hUeXBlPjI8L0F0dHJpYjpUb3VjaFR5cGU+CiAgICA8L3JkZjpsaT4KICAgPC9yZGY6U2VxPgogIDwvQXR0cmliOkFkcz4KIDwvcmRmOkRlc2NyaXB0aW9uPgoKIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PScnCiAgeG1sbnM6ZGM9J2h0dHA6Ly9wdXJsLm9yZy9kYy9lbGVtZW50cy8xLjEvJz4KICA8ZGM6dGl0bGU+CiAgIDxyZGY6QWx0PgogICAgPHJkZjpsaSB4bWw6bGFuZz0neC1kZWZhdWx0Jz5Qb3dlclVwIExvZ29zLURpZmZlcmVudCBDb2xvcnMgLSBQb3dlclVwIFJlYWR5LSNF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" alt="PowerUp Ready">
+  </div>
+  <div class="header-title">
+    <h1>PowerUp Pricing Tool</h1>
+    <p>Hourly Rate &amp; Project Fee Calculator</p>
+  </div>
+</header>
+
+<div id="main">
+
+  <!-- WELCOME -->
+  <!-- ── MODE TOGGLE ── -->
+  <div class="mode-toggle">
+    <button class="mode-btn active" id="mode-btn-service" onclick="setMode('service')">
+      👤 <span>Service &amp; Freelancer<br><span style="font-size:.75rem;font-weight:400;opacity:.7">Hourly rate &amp; project fees</span></span>
+      <span class="mode-pill">Steps 1–3</span>
+    </button>
+    <button class="mode-btn" id="mode-btn-product" onclick="setMode('product')">
+      📦 <span>Product &amp; Break-Even<br><span style="font-size:.75rem;font-weight:400;opacity:.7">Cost-based pricing formula</span></span>
+      <span class="mode-pill">Steps A–C</span>
+    </button>
+  </div>
+
+  <div class="welcome-card">
+    <h2>Know Your Worth. Price with Confidence.</h2>
+    <p>This tool helps you set a sustainable hourly rate based on how you actually work — not a guess. Work through the three steps below and get a clear, defensible number you can use with clients today.</p>
+    <div class="step-pills" id="pills-service">
+      <div class="step-pill"><span class="step-pill-num">1</span>Calculate your billable hours</div>
+      <div class="step-pill"><span class="step-pill-num">2</span>Set your hourly rate</div>
+      <div class="step-pill"><span class="step-pill-num">3</span>Price a project fee</div>
+    </div>
+    <div class="step-pills" id="pills-product" style="display:none">
+      <div class="step-pill"><span class="step-pill-num">A</span>Enter your fixed costs</div>
+      <div class="step-pill"><span class="step-pill-num">B</span>Expected unit sales</div>
+      <div class="step-pill"><span class="step-pill-num">C</span>Variable cost per unit</div>
+      <div class="step-pill"><span class="step-pill-num">+</span>Add profit &amp; buffer</div>
+    </div>
+  </div>
+
+  <!-- ── SERVICE PANEL ── -->
+  <div id="panel-service">
+
+  <!-- ── STEP 1 ── -->
+  <div class="step-heading">
+    <div class="step-num-badge">1</div>
+    <div>
+      <h2>Your Billable Hours</h2>
+      <p>Not all working hours are hours you can bill. Let's figure out what you actually have.</p>
+    </div>
+  </div>
+
+  <!-- Card A: Work Schedule -->
+  <div class="card">
+    <h3>Work Schedule</h3>
+    <div class="field-group">
+      <label for="hoursPerWeek">How many hours per week do you plan to work?</label>
+      <div class="slider-row">
+        <input type="range" id="hoursPerWeek" min="10" max="70" value="40" step="1" oninput="onSlider()">
+        <span class="slider-val" id="hoursPerWeekVal">40 hrs</span>
+      </div>
+      <div class="formula-preview" id="totalHoursFormula">40 hours/week × 52 weeks = 2,080 total hours/year</div>
+    </div>
+  </div>
+
+  <!-- Card B: Time Off & Non-Billable -->
+  <div class="card">
+    <h3>Time Off &amp; Non-Billable Activities</h3>
+    <div class="card-note">
+      <strong>Why does this matter?</strong> As a self-employed professional, not every hour you work is one you can invoice. Time spent on admin, marketing, learning, and rest is real time — and it needs to be funded by your billable hours. Accounting for it now means your rate will actually cover your life.
+    </div>
+
+    <div class="field-group">
+      <div class="inline-input-row">
+        <label class="emoji-label" for="vacationWeeks">🏖️ Vacation &amp; personal days</label>
+        <input type="number" id="vacationWeeks" min="0" max="20" value="2" step="0.5" oninput="calcAll()">
+        <span class="unit-label">weeks/year</span>
+      </div>
+      <div class="field-hint">Rest is productive. Most full-time employees get 2–4 weeks.</div>
+    </div>
+
+    <div class="field-group">
+      <div class="inline-input-row">
+        <label class="emoji-label" for="sickDays">🤒 Sick leave</label>
+        <input type="number" id="sickDays" min="0" max="30" value="5" step="1" oninput="calcAll()">
+        <span class="unit-label">days/year</span>
+      </div>
+      <div class="field-hint">Plan for it before you need it.</div>
+    </div>
+
+    <div class="field-group">
+      <div class="inline-input-row">
+        <label class="emoji-label" for="pdDays">📚 Professional development &amp; training</label>
+        <input type="number" id="pdDays" min="0" max="30" value="5" step="1" oninput="calcAll()">
+        <span class="unit-label">days/year</span>
+      </div>
+      <div class="field-hint">Courses, conferences, reading, skill-building.</div>
+    </div>
+
+    <div class="field-group">
+      <div class="inline-input-row">
+        <label class="emoji-label" for="mktgHrsPerWeek">📣 Marketing &amp; business development</label>
+        <input type="number" id="mktgHrsPerWeek" min="0" max="30" value="5" step="0.5" oninput="calcAll()">
+        <span class="unit-label">hrs/week</span>
+      </div>
+      <div class="field-hint">Proposals, networking, social media, following up with leads.</div>
+    </div>
+
+    <div class="field-group">
+      <div class="inline-input-row">
+        <label class="emoji-label" for="adminHrsPerWeek">📋 Administrative tasks</label>
+        <input type="number" id="adminHrsPerWeek" min="0" max="20" value="3" step="0.5" oninput="calcAll()">
+        <span class="unit-label">hrs/week</span>
+      </div>
+      <div class="field-hint">Invoicing, bookkeeping, emails, scheduling.</div>
+    </div>
+  </div>
+
+  <!-- Card C: Breakdown -->
+  <div class="card-breakdown">
+    <div class="card-breakdown-title">Hours Breakdown</div>
+    <div class="breakdown-row">
+      <span>Total working hours (hrs/week × 52 weeks)</span>
+      <span id="bd-totalHrs">2,080 hrs</span>
+    </div>
+    <div class="breakdown-row">
+      <span>🏖️ Vacation &amp; personal time</span>
+      <span class="breakdown-deduct" id="bd-vacation">− 80 hrs</span>
+    </div>
+    <div class="breakdown-row">
+      <span>🤒 Sick leave</span>
+      <span class="breakdown-deduct" id="bd-sick">− 40 hrs</span>
+    </div>
+    <div class="breakdown-row">
+      <span>📚 Professional development</span>
+      <span class="breakdown-deduct" id="bd-pd">− 40 hrs</span>
+    </div>
+    <div class="breakdown-row">
+      <span>📣 Marketing &amp; BD</span>
+      <span class="breakdown-deduct" id="bd-mktg">− 260 hrs</span>
+    </div>
+    <div class="breakdown-row">
+      <span>📋 Administrative tasks</span>
+      <span class="breakdown-deduct" id="bd-admin">− 156 hrs</span>
+    </div>
+    <div class="breakdown-row subtotal-row">
+      <span>Total non-billable hours</span>
+      <span id="bd-nonbillable">576 hrs (28%)</span>
+    </div>
+    <div class="breakdown-row total-row">
+      <span>✅ Annual Billable Hours</span>
+      <span id="bd-billable">1,504 hrs/year</span>
+    </div>
+  </div>
+
+  <!-- Result card Step 1 -->
+  <div class="result-card result-card-navy">
+    <div class="result-num" id="res1-num">1,504</div>
+    <div class="result-text">
+      <div class="result-label">hours available to bill clients each year</div>
+      <div class="result-formula" id="res1-formula">2,080 total hrs − 576 non-billable hrs = 1,504 billable hrs</div>
+    </div>
+  </div>
+
+  <!-- ── STEP 2 ── -->
+  <div class="step-heading">
+    <div class="step-num-badge">2</div>
+    <div>
+      <h2>Your Hourly Rate</h2>
+      <p>Divide your income target by your billable hours to find your minimum viable rate.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Target Annual Income</h3>
+    <div class="card-note">
+      Think of this as your total business revenue goal — not just your take-home pay. Include your personal salary, business expenses (software, insurance, equipment), and a buffer for taxes and savings. A common rule of thumb: add 30% on top of what you want to net.
+    </div>
+    <div class="field-group">
+      <label for="annualIncome">What is your target annual income (pre-tax)?</label>
+      <div class="prefix-input">
+        <span class="prefix">$</span>
+        <input type="number" id="annualIncome" min="0" step="1000" placeholder="e.g. 75000" oninput="calcAll()">
+      </div>
+      <div class="field-hint">Tip: Add up all your expenses + desired salary, then multiply by 1.3 to account for taxes and savings.</div>
+    </div>
+  </div>
+
+  <!-- Result card Step 2 -->
+  <div class="result-card result-card-green">
+    <div class="result-num" id="res2-num">$—</div>
+    <div class="result-text">
+      <div class="result-label">per billable hour</div>
+      <div class="result-formula" id="res2-formula">Enter your target income above</div>
+    </div>
+  </div>
+
+  <!-- ── STEP 3 ── -->
+  <div class="step-heading">
+    <div class="step-num-badge">3</div>
+    <div>
+      <h2>Project Fee Calculator <span style="font-size:.75rem;font-weight:400;color:var(--light);"> — optional</span></h2>
+      <p>Estimate the total cost for a specific project, including a contingency buffer.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Project Details</h3>
+    <div class="field-group">
+      <label for="projectName">Project name <span style="font-weight:400;color:var(--light);">(optional)</span></label>
+      <input type="text" id="projectName" placeholder="e.g. Website redesign" oninput="updateSummary()">
+    </div>
+    <div class="field-group">
+      <label for="projectHours">Estimated project hours</label>
+      <input type="number" id="projectHours" min="0" step="0.5" placeholder="e.g. 40" oninput="calcAll()">
+    </div>
+    <div class="field-group">
+      <label for="projectRate">Your rate for this project ($/hr)</label>
+      <div class="prefix-input">
+        <span class="prefix">$</span>
+        <input type="number" id="projectRate" min="0" step="0.5" placeholder="Auto-fills from Step 2" oninput="onProjectRateEdit()">
+      </div>
+      <div class="field-hint" id="projectRateHint">Will auto-fill from your Step 2 rate. Edit to override.</div>
+    </div>
+    <div class="field-group">
+      <label for="contingency">Contingency buffer</label>
+      <div class="slider-row">
+        <input type="range" id="contingency" min="0" max="50" value="15" step="5" oninput="onContingencySlider()">
+        <span class="slider-val" id="contingencyVal">15%</span>
+      </div>
+      <div class="field-hint">Covers scope creep, revisions, and unexpected complexity. 10–20% is typical.</div>
+    </div>
+  </div>
+
+  <!-- Fee breakdown card -->
+  <div class="card-fee" id="feeBreakdownCard">
+    <div class="card-fee-title">⭐ Project Fee Breakdown</div>
+    <div class="fee-row">
+      <span>Estimated hours</span>
+      <span id="fee-hours">— hrs</span>
+    </div>
+    <div class="fee-row">
+      <span>Hourly rate</span>
+      <span id="fee-rate">—/hr</span>
+    </div>
+    <div class="fee-row">
+      <span>Base project fee</span>
+      <span id="fee-base">—</span>
+    </div>
+    <div class="fee-row">
+      <span id="fee-contingency-label">Contingency buffer (15%)</span>
+      <span id="fee-contingency">—</span>
+    </div>
+    <div class="fee-row fee-total">
+      <span>⭐ Total Project Fee</span>
+      <span id="fee-total">—</span>
+    </div>
+  </div>
+
+  <!-- ── SUMMARY ── -->
+  <div class="summary-card" id="summaryCard">
+    <h2>📊 Your Pricing Summary</h2>
+    <div class="kpi-grid" id="kpiGrid">
+      <div class="kpi-chip">
+        <div class="kpi-chip-val" id="kpi-billable">1,504</div>
+        <div class="kpi-chip-label">Billable Hours/Year</div>
+      </div>
+      <div class="kpi-chip">
+        <div class="kpi-chip-val" id="kpi-rate">$—</div>
+        <div class="kpi-chip-label">Hourly Rate</div>
+      </div>
+      <div class="kpi-chip" id="kpi-project-chip" style="display:none;">
+        <div class="kpi-chip-val" id="kpi-project">—</div>
+        <div class="kpi-chip-label">Project Fee</div>
+      </div>
+    </div>
+    <pre class="summary-pre" id="summaryText"></pre>
+    <div class="summary-actions">
+      <button class="btn btn-accent" onclick="copyResults()">📋 Copy Results</button>
+      <button class="btn btn-danger" onclick="startOver()">↺ Start Over</button>
+    </div>
+  </div>
+
+</div><!-- end panel-service -->
+
+<!-- ════════════════════════════════════════════════════════════
+     BREAK-EVEN PRICING PANEL (Product / Service Companies)
+     ════════════════════════════════════════════════════════════ -->
+<div id="panel-product" style="display:none">
+
+  <!-- STEP A: Fixed Costs -->
+  <div class="step-heading">
+    <div class="step-num-badge">A</div>
+    <div>
+      <h2>Your Fixed Costs</h2>
+      <p>Costs that stay the same regardless of how much you produce or sell — per month or per year.</p>
+    </div>
+  </div>
+
+  <div class="card-note">
+    💡 <strong>Fixed costs</strong> are predictable, recurring expenses: rent, salaries, insurance, utilities, subscriptions. They don't change whether you sell 10 units or 1,000. Enter your values for the <strong>same time period</strong> (monthly or annually) — you'll choose below.
+  </div>
+
+  <div class="card">
+    <h3>Fixed Cost Categories</h3>
+    <div style="display:flex;gap:14px;margin-bottom:16px;flex-wrap:wrap;align-items:center;">
+      <label style="display:flex;align-items:center;gap:6px;font-size:.82rem;margin:0;cursor:pointer;">
+        <input type="radio" name="fcPeriod" value="monthly" id="fc-monthly" onchange="calcBE()" checked> Monthly amounts
+      </label>
+      <label style="display:flex;align-items:center;gap:6px;font-size:.82rem;margin:0;cursor:pointer;">
+        <input type="radio" name="fcPeriod" value="annual" id="fc-annual" onchange="calcBE()"> Annual amounts
+      </label>
+    </div>
+    <div class="cost-item-row"><label>🏢 Rent / Lease</label><input type="number" id="fc-rent" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-item-row"><label>👥 Salaries &amp; Wages</label><input type="number" id="fc-salaries" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-item-row"><label>💡 Utilities</label><input type="number" id="fc-utilities" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-item-row"><label>🛡️ Insurance</label><input type="number" id="fc-insurance" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-item-row"><label>🏦 Loan / Debt Payments</label><input type="number" id="fc-loans" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-item-row"><label>📣 Marketing &amp; Advertising</label><input type="number" id="fc-marketing" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-item-row"><label>💻 Software &amp; Subscriptions</label><input type="number" id="fc-software" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-item-row"><label>📦 Other Fixed Costs</label><input type="number" id="fc-other" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-total-bar">
+      <span>Total Fixed Costs <span id="fc-period-label" style="font-size:.75rem;font-weight:400;opacity:.7">(monthly)</span></span>
+      <span id="fc-total">$0</span>
+    </div>
+    <div class="field-hint" style="margin-top:8px">Annual fixed costs used in formula: <strong id="fc-annual-display">$0 / year</strong></div>
+  </div>
+
+  <!-- STEP B: Unit Sales -->
+  <div class="step-heading">
+    <div class="step-num-badge">B</div>
+    <div>
+      <h2>Expected Unit Sales</h2>
+      <p>How many units do you realistically expect to sell in a year?</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Sales Volume</h3>
+    <div class="field-group">
+      <label>Units expected to sell per year</label>
+      <input type="number" id="be-units" placeholder="e.g. 500" min="1" step="1" onwheel="this.blur()" oninput="calcBE()">
+      <div class="field-hint">This is your projected annual sales volume. Be realistic — use conservative estimates for your first year. If you sell monthly, multiply monthly sales × 12.</div>
+    </div>
+    <div class="field-group">
+      <label>What is one "unit"? <span style="font-weight:400;color:var(--light)">(optional label)</span></label>
+      <input type="text" id="be-unit-label" placeholder="e.g. jar, session, bag, item, course..." oninput="calcBE()">
+    </div>
+  </div>
+
+  <!-- STEP C: Variable Cost per Unit -->
+  <div class="step-heading">
+    <div class="step-num-badge">C</div>
+    <div>
+      <h2>Variable Cost per Unit</h2>
+      <p>Costs that change directly with each unit you produce or deliver.</p>
+    </div>
+  </div>
+
+  <div class="card-note">
+    💡 <strong>Variable costs</strong> are the expenses tied to each individual unit: raw materials, direct labour, packaging, shipping, payment processing fees. They go up when you sell more and down when you sell less.
+  </div>
+
+  <div class="card">
+    <h3>Variable Cost Breakdown (per unit)</h3>
+    <div class="cost-item-row"><label>🧱 Raw Materials / Ingredients</label><input type="number" id="vc-materials" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-item-row"><label>⚒️ Direct Labour (per unit)</label><input type="number" id="vc-labour" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-item-row"><label>📫 Packaging</label><input type="number" id="vc-packaging" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-item-row"><label>🚚 Shipping / Delivery</label><input type="number" id="vc-shipping" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-item-row"><label>💳 Payment Processing Fees</label><input type="number" id="vc-processing" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-item-row"><label>📦 Other Variable Costs</label><input type="number" id="vc-other" placeholder="0.00" min="0" step="any" onwheel="this.blur()" oninput="calcBE()"></div>
+    <div class="cost-total-bar">
+      <span>Total Variable Cost per Unit</span>
+      <span id="vc-total">$0.00</span>
+    </div>
+  </div>
+
+  <!-- FORMULA + BREAK-EVEN RESULT -->
+  <div class="step-heading">
+    <div class="step-num-badge" style="background:var(--primary)">✓</div>
+    <div>
+      <h2>Break-Even Price</h2>
+      <p>The minimum price to cover all costs with zero profit or loss.</p>
+    </div>
+  </div>
+
+  <div class="be-formula-box" id="be-formula-box">
+    <div class="be-formula-title">Break-Even Pricing Formula</div>
+    <div class="be-formula-eq" id="be-formula-eq">
+      Selling Price = (<span class="hl">Fixed Costs</span> ÷ <span class="hl">Unit Sales</span>) + <span class="hl">Variable Cost/Unit</span><br>
+      Selling Price = (— ÷ —) + —<br>
+      <span class="res">= — </span>
+    </div>
+  </div>
+
+  <div class="be-result-strip green" id="be-result-strip" style="display:none">
+    <div>
+      <div class="be-price-label">⚖️ Break-Even Price per Unit</div>
+      <div class="be-price-sub" id="be-result-sub">Covers all costs exactly — no profit, no loss</div>
+    </div>
+    <div class="be-price-val" id="be-price-val">—</div>
+  </div>
+
+  <!-- OPTIONAL: Profit Target -->
+  <div class="card">
+    <h3>➕ Optional: Add Your Profit Target</h3>
+    <div class="card-note" style="margin-bottom:16px">
+      The break-even price covers your costs — but you're in business to make money. Add a profit margin to set your <strong>target selling price</strong>.
+    </div>
+    <div class="field-group">
+      <label>Profit Markup (%)</label>
+      <div class="slider-row">
+        <input type="range" id="be-markup" min="0" max="100" value="20" oninput="onMarkupSlider()">
+        <span id="be-markup-val" style="min-width:38px;font-weight:700;color:var(--secondary)">20%</span>
+      </div>
+      <div class="field-hint">e.g. 20% markup means you earn $0.20 profit on every $1 of cost. Common retail margins: 20–50%. Service businesses: 30–70%.</div>
+    </div>
+    <div class="field-group">
+      <label>Contingency Buffer (%) <span style="font-size:.75rem;font-weight:400;color:var(--light)">— for unexpected costs, scope creep, revisions</span></label>
+      <div class="slider-row">
+        <input type="range" id="be-buffer" min="0" max="30" value="10" oninput="onBufferSlider()">
+        <span id="be-buffer-val" style="min-width:38px;font-weight:700;color:var(--secondary)">10%</span>
+      </div>
+      <div class="field-hint">Adds a safety cushion on top of your markup. 5–15% is typical for most small businesses.</div>
+    </div>
+  </div>
+
+  <!-- PRICE TIER CARDS -->
+  <div class="price-tiers" id="be-price-tiers" style="display:none">
+    <div class="price-tier">
+      <div class="price-tier-hdr t-base"><span>⚖️ Break-Even Price</span><span id="pt-be">—</span></div>
+      <div class="price-tier-body">
+        <div class="tier-row"><span>Fixed cost allocation (per unit)</span><span id="pt-fc-alloc">—</span></div>
+        <div class="tier-row"><span>Variable cost per unit</span><span id="pt-vc">—</span></div>
+        <div class="tier-row"><span>Total cost per unit</span><span id="pt-total-cost">—</span></div>
+      </div>
+    </div>
+    <div class="price-tier">
+      <div class="price-tier-hdr t-profit"><span>📈 Target Price (with profit)</span><span id="pt-profit">—</span></div>
+      <div class="price-tier-body">
+        <div class="tier-row"><span>Break-even price</span><span id="pt-be2">—</span></div>
+        <div class="tier-row positive"><span>Profit margin (<span id="pt-markup-pct">20</span>%)</span><span id="pt-markup-amt">+—</span></div>
+        <div class="tier-row"><span>Profit per unit</span><span id="pt-profit-per-unit" class="positive">—</span></div>
+      </div>
+    </div>
+    <div class="price-tier">
+      <div class="price-tier-hdr t-final"><span>⭐ Recommended Selling Price</span><span id="pt-final">—</span></div>
+      <div class="price-tier-body">
+        <div class="tier-row"><span>Target price (with profit)</span><span id="pt-profit2">—</span></div>
+        <div class="tier-row positive"><span>Contingency buffer (<span id="pt-buffer-pct">10</span>%)</span><span id="pt-buffer-amt">+—</span></div>
+        <div class="tier-row"><span>Annual revenue at this price</span><span id="pt-annual-rev" class="positive">—</span></div>
+        <div class="tier-row"><span>Annual profit at this price</span><span id="pt-annual-profit" class="positive">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SENSITIVITY TABLE -->
+  <div class="card" id="be-sensitivity-card" style="display:none">
+    <h3>📊 Price Sensitivity Analysis</h3>
+    <div class="card-note">How does your annual profit change at different selling prices? The highlighted row is your break-even point.</div>
+    <div style="overflow-x:auto">
+      <table class="sensitivity-tbl" id="sensitivity-tbl">
+        <thead>
+          <tr>
+            <th>Selling Price</th>
+            <th>Revenue / Year</th>
+            <th>Total Costs / Year</th>
+            <th>Annual Profit</th>
+            <th>Profit Margin</th>
+          </tr>
+        </thead>
+        <tbody id="sensitivity-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- BREAK-EVEN SUMMARY CARD -->
+  <div class="summary-card" id="be-summaryCard" style="display:none">
+    <h2>📊 Your Break-Even Pricing Summary</h2>
+    <div class="kpi-grid" id="be-kpiGrid">
+      <div class="kpi-chip"><div class="kpi-chip-val" id="be-kpi-breakeven">—</div><div class="kpi-chip-label">Break-Even Price</div></div>
+      <div class="kpi-chip"><div class="kpi-chip-val" id="be-kpi-target">—</div><div class="kpi-chip-label">Target Price (+ Profit)</div></div>
+      <div class="kpi-chip"><div class="kpi-chip-val" id="be-kpi-recommended">—</div><div class="kpi-chip-label">Recommended Price</div></div>
+      <div class="kpi-chip"><div class="kpi-chip-val" id="be-kpi-annualprofit">—</div><div class="kpi-chip-label">Est. Annual Profit</div></div>
+    </div>
+    <pre class="summary-pre" id="be-summaryText"></pre>
+    <div class="summary-actions">
+      <button class="btn btn-accent" onclick="copyBEResults()">📋 Copy Results</button>
+      <button class="btn btn-danger" onclick="startOverBE()">↺ Start Over</button>
+    </div>
+  </div>
+
+</div><!-- end panel-product -->
+
+</div><!-- end #main -->
+
+<footer>
+  <strong>PowerUp Ready</strong> — YWCA Halifax Entrepreneurship Programs &nbsp;|&nbsp;
+  Pricing Tool &nbsp;|&nbsp; All calculations are estimates for planning purposes.
+</footer>
+
+<div id="toast">✓ Copied to clipboard!</div>
+
+<script>
+// ─── STATE ───────────────────────────────────────────────────────────────────
+var projectRateUserEdited = false;
+
+// ─── HELPERS ─────────────────────────────────────────────────────────────────
+function fmt(n) {
+  return n.toLocaleString('en-CA', {minimumFractionDigits: 0, maximumFractionDigits: 0});
+}
+function fmtMoney(n) {
+  return '$' + n.toLocaleString('en-CA', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+function fmtRate(n) {
+  return '$' + n.toLocaleString('en-CA', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+}
+function val(id) {
+  return parseFloat(document.getElementById(id).value) || 0;
+}
+function setText(id, str) {
+  document.getElementById(id).textContent = str;
+}
+
+// ─── SLIDER HANDLERS ─────────────────────────────────────────────────────────
+function onSlider() {
+  var v = val('hoursPerWeek');
+  setText('hoursPerWeekVal', v + ' hrs');
+  calcAll();
+}
+
+function onContingencySlider() {
+  var v = val('contingency');
+  setText('contingencyVal', v + '%');
+  calcAll();
+}
+
+// ─── PROJECT RATE EDIT ───────────────────────────────────────────────────────
+function onProjectRateEdit() {
+  projectRateUserEdited = true;
+  document.getElementById('projectRateHint').textContent = 'Custom rate — this overrides your Step 2 rate.';
+  calcAll();
+}
+
+// ─── MAIN CALC ───────────────────────────────────────────────────────────────
+function calcAll() {
+  // Step 1 values
+  var hpw        = val('hoursPerWeek');
+  var vacWeeks   = val('vacationWeeks');
+  var sickDays   = val('sickDays');
+  var pdDays     = val('pdDays');
+  var mktgHpw    = val('mktgHrsPerWeek');
+  var adminHpw   = val('adminHrsPerWeek');
+
+  // Compute non-billable
+  var totalHrs     = hpw * 52;
+  var vacHrs       = vacWeeks * hpw;
+  var sickHrs      = sickDays * (hpw / 5);
+  var pdHrs        = pdDays * (hpw / 5);
+  var mktgHrs      = mktgHpw * 52;
+  var adminHrs     = adminHpw * 52;
+  var nonBillable  = vacHrs + sickHrs + pdHrs + mktgHrs + adminHrs;
+  var billable     = Math.max(0, totalHrs - nonBillable);
+  var nonBillPct   = totalHrs > 0 ? Math.round((nonBillable / totalHrs) * 100) : 0;
+
+  // Update slider display
+  setText('hoursPerWeekVal', hpw + ' hrs');
+  setText('totalHoursFormula',
+    hpw + ' hours/week × 52 weeks = ' + fmt(totalHrs) + ' total hours/year');
+
+  // Update breakdown
+  setText('bd-totalHrs', fmt(totalHrs) + ' hrs');
+  setText('bd-vacation', '− ' + fmt(vacHrs) + ' hrs');
+  setText('bd-sick',     '− ' + fmt(sickHrs) + ' hrs');
+  setText('bd-pd',       '− ' + fmt(pdHrs) + ' hrs');
+  setText('bd-mktg',     '− ' + fmt(mktgHrs) + ' hrs');
+  setText('bd-admin',    '− ' + fmt(adminHrs) + ' hrs');
+  setText('bd-nonbillable', fmt(nonBillable) + ' hrs (' + nonBillPct + '%)');
+  setText('bd-billable',  fmt(billable) + ' hrs/year');
+
+  // Result card 1
+  setText('res1-num', fmt(billable));
+  setText('res1-formula',
+    fmt(totalHrs) + ' total hrs − ' + fmt(nonBillable) +
+    ' non-billable hrs = ' + fmt(billable) + ' billable hrs');
+
+  // Step 2
+  var income = val('annualIncome');
+  var rate   = 0;
+  if (income > 0 && billable > 0) {
+    rate = income / billable;
+    setText('res2-num', fmtRate(rate));
+    setText('res2-formula',
+      '$' + fmt(income) + ' ÷ ' + fmt(billable) + ' hours = ' +
+      fmtRate(rate) + '/hour');
+  } else {
+    setText('res2-num', '$—');
+    setText('res2-formula', income === 0 ? 'Enter your target income above' : 'No billable hours calculated');
+  }
+
+  // Auto-fill project rate from Step 2 unless user has edited it
+  if (!projectRateUserEdited && rate > 0) {
+    document.getElementById('projectRate').value = rate.toFixed(2);
+  }
+
+  // Step 3 fee calc
+  var projHrs    = val('projectHours');
+  var projRate   = val('projectRate');
+  var contingPct = val('contingency');
+
+  setText('contingencyVal', contingPct + '%');
+  setText('fee-contingency-label', 'Contingency buffer (' + contingPct + '%)');
+
+  if (projHrs > 0 && projRate > 0) {
+    var baseFee    = projHrs * projRate;
+    var contingAmt = baseFee * (contingPct / 100);
+    var totalFee   = baseFee + contingAmt;
+    setText('fee-hours',       fmt(projHrs) + ' hrs');
+    setText('fee-rate',        fmtRate(projRate) + '/hr');
+    setText('fee-base',        fmtMoney(baseFee));
+    setText('fee-contingency', '+' + fmtMoney(contingAmt));
+    setText('fee-total',       fmtMoney(totalFee));
+    document.getElementById('kpi-project-chip').style.display = '';
+    setText('kpi-project', fmtMoney(totalFee));
+  } else {
+    setText('fee-hours',       '— hrs');
+    setText('fee-rate',        '—/hr');
+    setText('fee-base',        '—');
+    setText('fee-contingency', '—');
+    setText('fee-total',       '—');
+    document.getElementById('kpi-project-chip').style.display = 'none';
+  }
+
+  // KPI chips
+  setText('kpi-billable', fmt(billable));
+  setText('kpi-rate',     rate > 0 ? fmtRate(rate) : '$—');
+
+  updateSummary();
+}
+
+// ─── SUMMARY TEXT ─────────────────────────────────────────────────────────────
+function updateSummary() {
+  var hpw       = val('hoursPerWeek');
+  var totalHrs  = hpw * 52;
+
+  var vacWeeks  = val('vacationWeeks');
+  var sickDays  = val('sickDays');
+  var pdDays    = val('pdDays');
+  var mktgHpw   = val('mktgHrsPerWeek');
+  var adminHpw  = val('adminHrsPerWeek');
+
+  var vacHrs    = vacWeeks * hpw;
+  var sickHrs   = sickDays * (hpw / 5);
+  var pdHrs     = pdDays * (hpw / 5);
+  var mktgHrs   = mktgHpw * 52;
+  var adminHrs  = adminHpw * 52;
+  var nonBill   = vacHrs + sickHrs + pdHrs + mktgHrs + adminHrs;
+  var billable  = Math.max(0, totalHrs - nonBill);
+
+  var income    = val('annualIncome');
+  var rate      = (income > 0 && billable > 0) ? (income / billable) : 0;
+
+  var projHrs   = val('projectHours');
+  var projRate  = val('projectRate');
+  var contingPct= val('contingency');
+  var projName  = document.getElementById('projectName').value.trim() || 'Unnamed project';
+
+  var lines = [];
+  lines.push('POWERUP PRICING CALCULATOR');
+  lines.push('═'.repeat(38));
+  lines.push('');
+  lines.push('STEP 1 — BILLABLE HOURS');
+  lines.push('  Working hours: ' + hpw + ' hrs/week × 52 weeks = ' + fmt(totalHrs) + ' hrs/year');
+  lines.push('  Vacation: −' + fmt(vacHrs) + ' hrs | Sick: −' + fmt(sickHrs) +
+             ' hrs | PD: −' + fmt(pdHrs) + ' hrs');
+  lines.push('  Marketing: −' + fmt(mktgHrs) + ' hrs | Admin: −' + fmt(adminHrs) + ' hrs');
+  lines.push('  Billable hours: ' + fmt(billable) + ' hrs/year');
+  lines.push('');
+  lines.push('STEP 2 — HOURLY RATE');
+  if (income > 0 && rate > 0) {
+    lines.push('  Target annual income: $' + fmt(income));
+    lines.push('  Hourly rate: ' + fmtRate(rate) + '/hour');
+  } else {
+    lines.push('  Target annual income: (not entered)');
+    lines.push('  Hourly rate: (enter income above)');
+  }
+  if (projHrs > 0 && projRate > 0) {
+    var baseFee    = projHrs * projRate;
+    var contingAmt = baseFee * (contingPct / 100);
+    var totalFee   = baseFee + contingAmt;
+    lines.push('');
+    lines.push('STEP 3 — PROJECT FEE');
+    lines.push('  Project: ' + projName);
+    lines.push('  Hours: ' + fmt(projHrs) + ' hrs');
+    lines.push('  Rate: ' + fmtRate(projRate) + '/hr');
+    lines.push('  Base fee: ' + fmtMoney(baseFee));
+    lines.push('  Buffer (' + contingPct + '%): +' + fmtMoney(contingAmt));
+    lines.push('  TOTAL: ' + fmtMoney(totalFee));
+  }
+  lines.push('');
+  lines.push('═'.repeat(38));
+  lines.push('Created with PowerUp Ready Pricing Tool');
+  lines.push('YWCA Halifax — PowerUp Programs');
+
+  document.getElementById('summaryText').textContent = lines.join('\n');
+}
+
+// ─── COPY ────────────────────────────────────────────────────────────────────
+function copyResults() {
+  var text = document.getElementById('summaryText').textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showToast, fallbackCopy.bind(null, text));
+  } else {
+    fallbackCopy(text);
+  }
+}
+function fallbackCopy(text) {
+  var ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); showToast(); } catch(e) {}
+  document.body.removeChild(ta);
+}
+function showToast() {
+  var t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(function(){ t.classList.remove('show'); }, 2500);
+}
+
+// ─── START OVER ──────────────────────────────────────────────────────────────
+function startOver() {
+  if (!confirm('Reset all values and start over?')) return;
+  document.getElementById('hoursPerWeek').value   = 40;
+  document.getElementById('vacationWeeks').value  = 2;
+  document.getElementById('sickDays').value       = 5;
+  document.getElementById('pdDays').value         = 5;
+  document.getElementById('mktgHrsPerWeek').value = 5;
+  document.getElementById('adminHrsPerWeek').value= 3;
+  document.getElementById('annualIncome').value   = '';
+  document.getElementById('projectName').value    = '';
+  document.getElementById('projectHours').value   = '';
+  document.getElementById('projectRate').value    = '';
+  document.getElementById('contingency').value    = 15;
+  projectRateUserEdited = false;
+  document.getElementById('projectRateHint').textContent = 'Will auto-fill from your Step 2 rate. Edit to override.';
+  calcAll();
+}
+
+// ─── MODE TOGGLE ─────────────────────────────────────────────────────────────
+var currentMode = 'service';
+function setMode(mode) {
+  currentMode = mode;
+  var isService = mode === 'service';
+  // Toggle panels
+  var sPanel = document.getElementById('panel-service');
+  var pPanel = document.getElementById('panel-product');
+  if (sPanel) sPanel.style.display = isService ? '' : 'none';
+  if (pPanel) pPanel.style.display = isService ? 'none' : '';
+  // Toggle buttons
+  document.getElementById('mode-btn-service').className = 'mode-btn' + (isService ? ' active' : '');
+  document.getElementById('mode-btn-product').className = 'mode-btn' + (isService ? '' : ' active');
+  // Toggle pills
+  document.getElementById('pills-service').style.display = isService ? '' : 'none';
+  document.getElementById('pills-product').style.display = isService ? 'none' : '';
+}
+
+// ─── BREAK-EVEN HELPERS ───────────────────────────────────────────────────────
+function beVal(id) { return parseFloat(document.getElementById(id).value) || 0; }
+function fmtBE(n) { return '$' + n.toLocaleString('en-CA', {minimumFractionDigits:2, maximumFractionDigits:2}); }
+function fmtBEK(n) { // smart format: whole dollars if >= $10
+  if (n >= 10) return '$' + n.toLocaleString('en-CA', {minimumFractionDigits:0, maximumFractionDigits:0});
+  return '$' + n.toLocaleString('en-CA', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+function fmtBELarge(n) { return '$' + n.toLocaleString('en-CA', {minimumFractionDigits:0, maximumFractionDigits:0}); }
+
+function onMarkupSlider() {
+  var v = beVal('be-markup');
+  document.getElementById('be-markup-val').textContent = v + '%';
+  calcBE();
+}
+function onBufferSlider() {
+  var v = beVal('be-buffer');
+  document.getElementById('be-buffer-val').textContent = v + '%';
+  calcBE();
+}
+
+// ─── MAIN BREAK-EVEN CALC ─────────────────────────────────────────────────────
+function calcBE() {
+  // ── Fixed costs ──
+  var isMonthly = document.getElementById('fc-monthly').checked;
+  var fcRent     = beVal('fc-rent');
+  var fcSal      = beVal('fc-salaries');
+  var fcUtil     = beVal('fc-utilities');
+  var fcIns      = beVal('fc-insurance');
+  var fcLoans    = beVal('fc-loans');
+  var fcMktg     = beVal('fc-marketing');
+  var fcSoft     = beVal('fc-software');
+  var fcOth      = beVal('fc-other');
+  var fcPeriod   = fcRent+fcSal+fcUtil+fcIns+fcLoans+fcMktg+fcSoft+fcOth;
+  var fcAnnual   = isMonthly ? fcPeriod * 12 : fcPeriod;
+  var periodLabel= isMonthly ? 'monthly' : 'annual';
+  document.getElementById('fc-period-label').textContent = '('+periodLabel+')';
+  document.getElementById('fc-total').textContent = fmtBE(fcPeriod);
+  document.getElementById('fc-annual-display').textContent = fmtBELarge(fcAnnual) + ' / year';
+
+  // ── Variable costs ──
+  var vcMat  = beVal('vc-materials');
+  var vcLab  = beVal('vc-labour');
+  var vcPack = beVal('vc-packaging');
+  var vcShip = beVal('vc-shipping');
+  var vcProc = beVal('vc-processing');
+  var vcOth  = beVal('vc-other');
+  var vcTotal = vcMat+vcLab+vcPack+vcShip+vcProc+vcOth;
+  document.getElementById('vc-total').textContent = fmtBE(vcTotal);
+
+  // ── Units ──
+  var units = beVal('be-units');
+  var unitLabel = (document.getElementById('be-unit-label').value.trim() || 'unit') + 's';
+
+  // ── Break-even formula ──
+  var fcAllocPerUnit = units > 0 ? fcAnnual / units : 0;
+  var breakEvenPrice = fcAllocPerUnit + vcTotal;
+
+  // Update formula box
+  var fEl = document.getElementById('be-formula-eq');
+  if (units > 0 && (fcAnnual > 0 || vcTotal > 0)) {
+    var feq = 'Selling Price = (<span class="hl">'+fmtBELarge(fcAnnual)+'</span> ÷ <span class="hl">'+units.toLocaleString('en-CA')+' '+unitLabel+'</span>) + <span class="hl">'+fmtBE(vcTotal)+'</span>\n'
+            + 'Selling Price = '+fmtBE(fcAllocPerUnit)+' + '+fmtBE(vcTotal)+'\n'
+            + '<span class="res">= '+fmtBE(breakEvenPrice)+' / unit</span>';
+    fEl.innerHTML = feq;
+  } else {
+    fEl.innerHTML = 'Selling Price = (<span class="hl">Fixed Costs</span> ÷ <span class="hl">Unit Sales</span>) + <span class="hl">Variable Cost/Unit</span><br>Selling Price = (— ÷ —) + —<br><span class="res">= — </span>';
+  }
+
+  var hasResult = units > 0 && breakEvenPrice > 0;
+
+  // Result strip
+  var strip = document.getElementById('be-result-strip');
+  strip.style.display = hasResult ? '' : 'none';
+  if (hasResult) {
+    document.getElementById('be-price-val').textContent = fmtBE(breakEvenPrice);
+    document.getElementById('be-result-sub').textContent =
+      'Covers $'+fmtBELarge(fcAnnual)+' fixed + $'+fmtBE(vcTotal)+'/unit variable across '+units.toLocaleString('en-CA')+' '+unitLabel;
+  }
+
+  // ── Profit & buffer ──
+  var markupPct = beVal('be-markup');
+  var bufferPct = beVal('be-buffer');
+  document.getElementById('be-markup-val').textContent = markupPct + '%';
+  document.getElementById('be-buffer-val').textContent = bufferPct + '%';
+
+  var markupAmt   = breakEvenPrice * (markupPct / 100);
+  var targetPrice = breakEvenPrice + markupAmt;
+  var bufferAmt   = targetPrice * (bufferPct / 100);
+  var finalPrice  = targetPrice + bufferAmt;
+  var annualRev   = finalPrice * units;
+  var annualCosts = fcAnnual + vcTotal * units;
+  var annualProfit= annualRev - annualCosts;
+  var profitPctOfRev = annualRev > 0 ? (annualProfit / annualRev * 100) : 0;
+
+  var tiersEl = document.getElementById('be-price-tiers');
+  tiersEl.style.display = hasResult ? '' : 'none';
+
+  if (hasResult) {
+    // Tier 1 – break-even
+    document.getElementById('pt-be').textContent      = fmtBE(breakEvenPrice);
+    document.getElementById('pt-fc-alloc').textContent= fmtBE(fcAllocPerUnit);
+    document.getElementById('pt-vc').textContent      = fmtBE(vcTotal);
+    document.getElementById('pt-total-cost').textContent = fmtBE(breakEvenPrice);
+    // Tier 2 – profit
+    document.getElementById('pt-profit').textContent     = fmtBE(targetPrice);
+    document.getElementById('pt-be2').textContent        = fmtBE(breakEvenPrice);
+    document.getElementById('pt-markup-pct').textContent = markupPct;
+    document.getElementById('pt-markup-amt').textContent = '+'+fmtBE(markupAmt);
+    document.getElementById('pt-profit-per-unit').textContent = fmtBE(markupAmt);
+    // Tier 3 – final
+    document.getElementById('pt-final').textContent      = fmtBE(finalPrice);
+    document.getElementById('pt-profit2').textContent    = fmtBE(targetPrice);
+    document.getElementById('pt-buffer-pct').textContent = bufferPct;
+    document.getElementById('pt-buffer-amt').textContent = '+'+fmtBE(bufferAmt);
+    document.getElementById('pt-annual-rev').textContent = fmtBELarge(annualRev);
+    document.getElementById('pt-annual-profit').textContent = fmtBELarge(annualProfit);
+  }
+
+  // ── Sensitivity table ──
+  var sensCard = document.getElementById('be-sensitivity-card');
+  sensCard.style.display = hasResult ? '' : 'none';
+  if (hasResult) {
+    renderSensitivity(breakEvenPrice, units, fcAnnual, vcTotal);
+  }
+
+  // ── KPI chips & summary ──
+  var sumCard = document.getElementById('be-summaryCard');
+  sumCard.style.display = hasResult ? '' : 'none';
+  if (hasResult) {
+    document.getElementById('be-kpi-breakeven').textContent   = fmtBE(breakEvenPrice);
+    document.getElementById('be-kpi-target').textContent      = fmtBE(targetPrice);
+    document.getElementById('be-kpi-recommended').textContent = fmtBE(finalPrice);
+    document.getElementById('be-kpi-annualprofit').textContent= fmtBELarge(annualProfit);
+    updateBESummary(fcAnnual, units, vcTotal, breakEvenPrice, targetPrice, finalPrice,
+                    annualRev, annualCosts, annualProfit, profitPctOfRev, markupPct, bufferPct, unitLabel);
+  }
+}
+
+// ─── SENSITIVITY TABLE ────────────────────────────────────────────────────────
+function renderSensitivity(bep, units, fcAnnual, vcPerUnit) {
+  // Generate price points around the break-even price
+  var step = bep < 5 ? 0.5 : bep < 20 ? 1 : bep < 100 ? 5 : bep < 500 ? 25 : 50;
+  var prices = [];
+  // 4 below, BE, 5 above
+  for (var i = -4; i <= 5; i++) {
+    var p = bep + i * step;
+    if (p > 0) prices.push(p);
+  }
+  // Ensure break-even is included exactly
+  if (prices.indexOf(bep) === -1) prices.push(bep);
+  prices.sort(function(a,b){return a-b;});
+
+  var tbody = document.getElementById('sensitivity-tbody');
+  var html = '';
+  prices.forEach(function(price) {
+    var rev    = price * units;
+    var costs  = fcAnnual + vcPerUnit * units;
+    var profit = rev - costs;
+    var margin = rev > 0 ? (profit / rev * 100) : 0;
+    var isBE   = Math.abs(price - bep) < 0.005;
+    var rowCls = isBE ? 'be-row' : (profit > 0 ? 'profit-row' : '');
+    html += '<tr class="'+rowCls+'">'
+      + '<td>'+(isBE ? '⚖️ ' : '')+'$'+price.toLocaleString('en-CA',{minimumFractionDigits:2,maximumFractionDigits:2})+'</td>'
+      + '<td>$'+Math.round(rev).toLocaleString('en-CA')+'</td>'
+      + '<td>$'+Math.round(costs).toLocaleString('en-CA')+'</td>'
+      + '<td style="color:'+(profit>=0?'#2E7D32':'#E06360')+';font-weight:600">'
+        +(profit>=0?'+':'')+'$'+Math.round(profit).toLocaleString('en-CA')+'</td>'
+      + '<td style="color:'+(margin>=0?'#2E7D32':'#E06360')+'">'
+        +margin.toFixed(1)+'%</td>'
+      + '</tr>';
+  });
+  tbody.innerHTML = html;
+}
+
+// ─── BREAK-EVEN SUMMARY TEXT ──────────────────────────────────────────────────
+function updateBESummary(fcAnnual, units, vcTotal, bep, targetPrice, finalPrice,
+                          annualRev, annualCosts, annualProfit, profitPct, markupPct, bufferPct, unitLabel) {
+  var lines = [];
+  lines.push('POWERUP BREAK-EVEN PRICING CALCULATOR');
+  lines.push('═'.repeat(42));
+  lines.push('');
+  lines.push('STEP A — FIXED COSTS');
+  lines.push('  Annual Fixed Costs: $' + Math.round(fcAnnual).toLocaleString('en-CA'));
+  lines.push('');
+  lines.push('STEP B — UNIT SALES');
+  lines.push('  Expected Annual Sales: ' + units.toLocaleString('en-CA') + ' ' + unitLabel);
+  lines.push('  Fixed Cost per Unit: $' + (fcAnnual/units).toFixed(2));
+  lines.push('');
+  lines.push('STEP C — VARIABLE COST');
+  lines.push('  Variable Cost per Unit: $' + vcTotal.toFixed(2));
+  lines.push('');
+  lines.push('BREAK-EVEN FORMULA');
+  lines.push('  ($' + Math.round(fcAnnual).toLocaleString('en-CA') + ' ÷ ' + units.toLocaleString('en-CA') + ') + $' + vcTotal.toFixed(2));
+  lines.push('  = $' + (fcAnnual/units).toFixed(2) + ' + $' + vcTotal.toFixed(2));
+  lines.push('  Break-Even Price: $' + bep.toFixed(2) + ' / unit');
+  lines.push('');
+  lines.push('PRICING TIERS');
+  lines.push('  ⚖️  Break-Even Price:            $' + bep.toFixed(2));
+  lines.push('  📈 Target Price (+' + markupPct + '% profit):  $' + targetPrice.toFixed(2));
+  lines.push('  ⭐ Recommended Price (+' + bufferPct + '% buffer): $' + finalPrice.toFixed(2));
+  lines.push('');
+  lines.push('ANNUAL PROJECTIONS (at Recommended Price)');
+  lines.push('  Revenue:    $' + Math.round(annualRev).toLocaleString('en-CA'));
+  lines.push('  Total Costs: $' + Math.round(annualCosts).toLocaleString('en-CA'));
+  lines.push('  Net Profit: $' + Math.round(annualProfit).toLocaleString('en-CA') + ' (' + profitPct.toFixed(1) + '% margin)');
+  lines.push('');
+  lines.push('═'.repeat(42));
+  lines.push('Created with PowerUp Ready Pricing Tool');
+  lines.push('YWCA Halifax — PowerUp Programs');
+  document.getElementById('be-summaryText').textContent = lines.join('\n');
+}
+
+// ─── COPY / RESET (BREAK-EVEN) ────────────────────────────────────────────────
+function copyBEResults() {
+  var text = document.getElementById('be-summaryText').textContent;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(showToast, function(){ fallbackCopy(text); });
+  } else { fallbackCopy(text); }
+}
+function startOverBE() {
+  if (!confirm('Reset all break-even values?')) return;
+  ['fc-rent','fc-salaries','fc-utilities','fc-insurance','fc-loans','fc-marketing','fc-software','fc-other',
+   'vc-materials','vc-labour','vc-packaging','vc-shipping','vc-processing','vc-other',
+   'be-units','be-unit-label'].forEach(function(id){
+    var el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+  document.getElementById('fc-monthly').checked = true;
+  document.getElementById('be-markup').value = 20;
+  document.getElementById('be-buffer').value = 10;
+  calcBE();
+}
+
+// ─── WRAP SERVICE PANEL ───────────────────────────────────────────────────────
+// The service panel div is added via JS to avoid double-wrapping static HTML
+(function(){
+  var servicePanel = document.getElementById('panel-service');
+  // panel-service div already exists in HTML — nothing to do here
+})();
+
+// ─── INIT ────────────────────────────────────────────────────────────────────
+calcAll();
+calcBE();
+</script>
+</body>
+</html>
